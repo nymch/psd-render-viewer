@@ -1,8 +1,6 @@
 ---
 name: create-pr
 description: Analyze the branch diff and commit history, fill in the PR template, and open the pull request. Use for requests like "open a PR", or Japanese phrasings such as 「PRを作って」「プルリクを出して」.
-user-invocable: true
-allowed-tools: Bash(git *), Bash(gh pr *), Bash(gh auth status), Bash(gh repo view *), Bash(npm run *), AskUserQuestion, Read, Grep
 ---
 
 # create-pr
@@ -42,7 +40,7 @@ git remote -v
 
 - **Not authenticated** — say so and stop
 - **On `main` or `develop`** — ask the user to switch to a working branch and stop. The exception is being on `develop` with a clear intent to open a release PR, in which case continue as `develop` → `main`
-- **Uncommitted changes** — use `AskUserQuestion` to ask whether to open the PR with what is committed, or commit first
+- **Uncommitted changes** — ask whether to open the PR with what is committed, or commit first
 
 ### 2. Determine the base branch
 
@@ -77,7 +75,7 @@ If there are no commits, say there is no difference from the base branch and sto
 
 **Read the diff yourself before opening the PR.** There is no reviewer, so skipping this means nobody ever looks at it.
 
-- Check for anything that violates the conventions in `.claude/rules/`
+- Check for anything that violates the conventions in `.agents/rules/`
 - Check for leftover debug code, commented-out remnants, and `console.log`
 - Check for unrelated changes mixed into the diff. If there are, propose splitting the PR
 
@@ -124,7 +122,7 @@ Follow the structure of `.github/pull_request_template.md`.
 | Library calls in `lib/`, added or changed dependencies | `docs/ag-psd-notes.md` |
 | A change involving library choice or structure | `docs/adr/` |
 | A change to what a feature does | `docs/design/` |
-| Anything under `.claude/rules/` | `.claude/rules/` |
+| Anything under `.agents/rules/` | `.agents/rules/` |
 
 ### 6. Write the title
 
@@ -136,7 +134,7 @@ type(scope): description
 
 ### 7. Apply the style rules
 
-Follow [.claude/rules/documentation-style.md](../../rules/documentation-style.md), in particular:
+Follow [.agents/rules/documentation-style.md](../../rules/documentation-style.md), in particular:
 
 - Backticks around file names, commands, and type names
 - No hollow phrasing
@@ -144,7 +142,7 @@ Follow [.claude/rules/documentation-style.md](../../rules/documentation-style.md
 
 ### 8. Present and confirm
 
-Show the full title and body, then use `AskUserQuestion` to offer create / revise / cancel. If revise is chosen, apply the instructions and present again.
+Show the full title and body, then offer create / revise / cancel. If revise is chosen, apply the instructions and present again.
 
 ### 9. Push and create
 

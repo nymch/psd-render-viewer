@@ -43,7 +43,7 @@ Fixes the word used for each concept and the identifier it takes in code. Follow
 
 ## Japanese wording
 
-Rules for the 日本語 column only. The English half follows [.claude/rules/documentation-style.md](../.claude/rules/documentation-style.md) like everything else.
+Rules for the 日本語 column only. The English half follows [.agents/rules/documentation-style.md](../.agents/rules/documentation-style.md) like everything else.
 
 - Keep the long vowel mark: レイヤー, ユーザー, サーバー — not レイヤ, ユーザ
 - Match Photoshop's Japanese UI label. A term Photoshop does not have (分離) is marked as such in the table

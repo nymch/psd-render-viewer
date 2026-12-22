@@ -1,9 +1,6 @@
 ---
 name: devils-advocate
 description: Argue against the premises and design decisions in a finished spec or ADR. Use for requests like "find the holes in this spec", "argue against this", "check what I missed", or Japanese phrasings such as 「この仕様の穴を探して」「反論して」「見落としがないか確認して」. Reports only, never edits.
-user-invocable: true
-disable-model-invocation: true
-allowed-tools: Read, Glob, Grep, AskUserQuestion, WebSearch, WebFetch, Bash(ls *), Bash(git diff *), Bash(git status *)
 ---
 
 # devils-advocate
@@ -22,7 +19,7 @@ Related skills: [write-spec](../write-spec/SKILL.md) and [write-adr](../write-ad
 
 ### 1. Identify the target
 
-If a path was passed as an argument, use it. Otherwise `Glob` `docs/design/` and `docs/adr/` and let the user pick with `AskUserQuestion`. If there is only one candidate, use it without asking.
+If a path was passed as an argument, use it. Otherwise list the documents in `docs/design/` and `docs/adr/` and let the user pick. If there is only one candidate, use it without asking.
 
 `Read` the target **in full**. Look at the whole document, not a diff.
 
@@ -83,6 +80,6 @@ What the categories mean:
 
 Write "none" for a category with no entries. If all three are empty, say plainly that no supported objection could be made.
 
-Follow [.claude/rules/documentation-style.md](../../rules/documentation-style.md) for the writing itself.
+Follow [.agents/rules/documentation-style.md](../../rules/documentation-style.md) for the writing itself.
 
 Stop after reporting. **Do not edit.** Act only if the user asks for a specific objection to be addressed.

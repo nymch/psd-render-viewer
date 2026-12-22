@@ -14,30 +14,30 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 
 ## Coding conventions
 
-Read the relevant one before writing code.
+Read every applicable guide before editing. Apply the `paths` patterns in each guide to files relative to the repository root.
 
-- TypeScript: [.claude/rules/typescript.md](.claude/rules/typescript.md)
-- React / hooks and Canvas rendering: [.claude/rules/react.md](.claude/rules/react.md)
-- Tests: [.claude/rules/testing.md](.claude/rules/testing.md)
-- Writing style for docs and comments: [.claude/rules/documentation-style.md](.claude/rules/documentation-style.md)
+- TypeScript: [.agents/rules/typescript.md](.agents/rules/typescript.md)
+- React and Canvas (`app/`, `components/`, `hooks/`, `atoms/`, and `lib/`): [.agents/rules/react.md](.agents/rules/react.md)
+- Tests and test configuration: [.agents/rules/testing.md](.agents/rules/testing.md)
+- Writing style for docs and comments: [.agents/rules/documentation-style.md](.agents/rules/documentation-style.md)
 
 ## Documentation
 
 [docs/README.md](docs/README.md) says where things go. Specs use [docs/design/template.md](docs/design/template.md); technical decisions are recorded with [docs/adr/template.md](docs/adr/template.md). Terms and their identifiers follow [docs/glossary.md](docs/glossary.md).
 
-Before starting an implementation, check whether `docs/design/` has a spec for it. If not, write one with `/write-spec`.
+Before starting an implementation, check whether `docs/design/` has a spec for it. If not, write one with `$write-spec`.
 
 ## Skills
 
-This is a solo project, so skills stand in for the reviewer and the person to think out loud at. See [.claude/skills/README.md](.claude/skills/README.md) for the list and the order they're used in.
+Codex discovers repository skills in `.agents/skills/`. Invoke a skill with `$skill-name`. Use `$devils-advocate` only on explicit request. See [.agents/skills/README.md](.agents/skills/README.md) for the list and the order they're used in.
 
-- `/write-spec` — settle a spec, into `docs/design/`
-- `/write-adr` — settle a technical decision, into `docs/adr/`
-- `/devils-advocate` — argue against a finished document
-- `/grilling` — general-purpose interrogation
-- `/create-issue` — file a bug or a deferred task as an issue
-- `/commit` — analyze the changes and commit
-- `/create-pr` — self-review the diff and open a PR
+- `$write-spec` — settle a spec, into `docs/design/`
+- `$write-adr` — settle a technical decision, into `docs/adr/`
+- `$devils-advocate` — argue against a finished document
+- `$grilling` — general-purpose interrogation
+- `$create-issue` — file a bug or a deferred task as an issue
+- `$commit` — analyze the changes and commit
+- `$create-pr` — self-review the diff and open a PR
 
 ## Branching
 
@@ -47,7 +47,7 @@ Simplified git-flow. `main` is the released state, `develop` is the integration 
 - `hotfix/*` — branch from `main`, merge back to `main`, then also into `develop`
 - Release — open a PR from `develop` to `main`
 
-There are no `release/*` branches. PRs are opened with `/create-pr`.
+There are no `release/*` branches. PRs are opened with `$create-pr`.
 
 ## Stack
 

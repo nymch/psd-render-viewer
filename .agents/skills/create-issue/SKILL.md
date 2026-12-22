@@ -1,8 +1,6 @@
 ---
 name: create-issue
 description: Work out what is actually wrong, or what is actually being deferred, and file it as a GitHub issue matching the repository's issue forms. Use for requests like "file an issue", "report this bug", "leave this for later", or Japanese phrasings such as 「issueを作って」「バグを報告して」「あとでやることを残しておいて」.
-user-invocable: true
-allowed-tools: Bash(gh issue *), Bash(gh label list*), Bash(gh pr view *), Bash(git log *), Bash(git diff *), Read, Glob, Grep, AskUserQuestion
 ---
 
 # create-issue
@@ -33,7 +31,7 @@ gh issue list --state all --limit 30
 
 ### 2. Decide which form
 
-`Glob` `.github/ISSUE_TEMPLATE/*.yml` and pick from what is actually there.
+List matching files in `.github/ISSUE_TEMPLATE/*.yml` and pick from what is actually there.
 
 | The situation | Form |
 | --- | --- |
@@ -83,11 +81,11 @@ Bad:  test fixtures
 Good: test/fixtures/ does not exist, so the spec's side-by-side comparison cannot be carried out
 ```
 
-Follow [.claude/rules/documentation-style.md](../../rules/documentation-style.md): backticks around file names and identifiers, no hollow phrasing, name what a demonstrative refers to.
+Follow [.agents/rules/documentation-style.md](../../rules/documentation-style.md): backticks around file names and identifiers, no hollow phrasing, name what a demonstrative refers to.
 
 ### 6. Present and confirm
 
-Show the title, the label, and the full body. Use `AskUserQuestion` to offer create / revise / cancel.
+Show the title, the label, and the full body. Offer create / revise / cancel.
 
 ### 7. File it
 

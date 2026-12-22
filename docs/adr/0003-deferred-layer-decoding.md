@@ -114,7 +114,7 @@ Given how coarse the formula is (below), a tight number means nothing. **Its job
 
 ## Put on hold after the counter-argument
 
-Running [devils-advocate](../../.claude/skills/devils-advocate/SKILL.md) over the finished document found problems in what the decision rests on, so it is on hold.
+Running [devils-advocate](../../.agents/skills/devils-advocate/SKILL.md) over the finished document found problems in what the decision rests on, so it is on hold.
 
 ### The criteria do not match what was observed
 

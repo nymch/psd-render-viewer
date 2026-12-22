@@ -1,8 +1,6 @@
 ---
 name: write-spec
 description: Pin down a feature one question at a time and write the result to docs/design/ as a spec. Use for sorting out requirements before implementation, or requests like "let's decide what to build", "write the spec", or Japanese phrasings such as 「何を作るか決めたい」「仕様を固めたい」「仕様書を書いて」.
-user-invocable: true
-allowed-tools: Read, Write, Glob, Grep, AskUserQuestion, WebSearch, WebFetch, Bash(ls *), Bash(git log *)
 ---
 
 # write-spec
@@ -26,7 +24,7 @@ Related skills:
 **Look facts up; ask the user only for decisions.** Do not ask what can be found. Read first:
 
 - [docs/glossary.md](../../../docs/glossary.md) — terms and identifiers. The spec uses this wording
-- [.claude/rules/react.md](../../rules/react.md) — where state belongs (Jotai, refs, Server Components)
+- [.agents/rules/react.md](../../rules/react.md) — where state belongs (Jotai, refs, Server Components)
 - Existing `docs/design/` and `docs/adr/` — check nothing contradicts an earlier decision
 - Library documentation — what `ag-psd` can actually read, and so on. **Do not assert anything about the PSD format or a library's support from guesswork.** Look it up; if it stays unclear, put it under open questions
 
@@ -75,12 +73,12 @@ If the user cuts it short ("that's enough"), write up what exists so far. Move u
 3. Remove the HTML comment at the top, which explains the template
 4. `Write` to `docs/design/<kebab-case-english-title>.md`
 
-Follow [.claude/rules/documentation-style.md](../../rules/documentation-style.md), and use the wording from [docs/glossary.md](../../../docs/glossary.md). Do not state anything as settled that was not.
+Follow [.agents/rules/documentation-style.md](../../rules/documentation-style.md), and use the wording from [docs/glossary.md](../../../docs/glossary.md). Do not state anything as settled that was not.
 
 ### 5. Point to what comes next
 
 Give the path that was written, and suggest as appropriate:
 
-- `/write-adr` if a technical decision should be split out
-- `/devils-advocate` to have the spec argued against
+- `$write-adr` if a technical decision should be split out
+- `$devils-advocate` to have the spec argued against
 - Adding to `docs/glossary.md` if a new term was introduced that is not in it
