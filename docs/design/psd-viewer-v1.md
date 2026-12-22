@@ -77,7 +77,7 @@ What gets read from `ag-psd`. The read options are `useImageData: true`, `skipCo
 | Layer mask | `layer.mask` | Uses `imageData`, the rectangle, `disabled`, and `defaultColor`. The mask's rectangle does not match the layer's |
 | Name | `layer.name` | When `undefined` or `""`, held as `null`. The layer panel supplies the placeholder |
 
-The state the app holds, and where it lives. The approach follows [react.md](../../.claude/rules/react.md).
+The state the app holds, and where it lives. The approach follows [react.md](../../.agents/rules/react.md).
 
 | State | Location | Why |
 | --- | --- | --- |
@@ -100,7 +100,7 @@ Nodes in the layer tree hold no pixels. Pixels live on the ref side, and a node 
 
 **Parsing and compositing happen in a worker.** `DropZone` only writes the `File` it receives into an atom; talking to the worker and drawing are `CanvasViewport`'s job, through `usePsdDocument` (`hooks/psdHooks.ts`). The reasoning is in [ADR-0004](../adr/0004-worker-offloading.md).
 
-Drawing is concentrated in `CanvasViewport` because a ref is per-component. Putting it in a shared parent would make `app/page.tsx` `"use client"`, which collides with [react.md](../../.claude/rules/react.md)'s rule about pushing the boundary toward the leaves.
+Drawing is concentrated in `CanvasViewport` because a ref is per-component. Putting it in a shared parent would make `app/page.tsx` `"use client"`, which collides with [react.md](../../.agents/rules/react.md)'s rule about pushing the boundary toward the leaves.
 
 ### Failure cases
 
@@ -184,7 +184,7 @@ On a failure anywhere along the way, the load attempt is set to `error` and the 
 
 `LayerPanel` only reads `atoms/layers.ts`; it takes part in neither parsing nor drawing.
 
-`tree.ts` and `composite.ts` are separate to suit the [testing conventions](../../.claude/rules/testing.md). Computing drawing parameters is concentrated in pure functions on the `tree.ts` side, keeping the canvas writes thin.
+`tree.ts` and `composite.ts` are separate to suit the [testing conventions](../../.agents/rules/testing.md). Computing drawing parameters is concentrated in pure functions on the `tree.ts` side, keeping the canvas writes thin.
 
 ### Compositing algorithm (isolated model)
 
@@ -317,7 +317,7 @@ The only thing that triggers a redraw in this version is opening a file, so no *
 
 ### Unit tests (Vitest)
 
-Bring in Vitest and test the pure functions in `lib/` per the [testing conventions](../../.claude/rules/testing.md). `test/setup.ts` supplies the `initializeCanvas` stub.
+Bring in Vitest and test the pure functions in `lib/` per the [testing conventions](../../.agents/rules/testing.md). `test/setup.ts` supplies the `initializeCanvas` stub.
 
 - `tree.ts` — `children[0]` is treated as backmost / **a `"pass through"` group's opacity is multiplied into its children** / **an isolated group's opacity is not, and stays on the group node** / a node with `hidden: true` becomes `visible: false` / an `undefined` `name` becomes the default
 - `blendMode.ts` — a mode with no matching operation falls back to `normal` and is recorded unsupported / no value of `BlendMode` throws. **Do not write a copy of the table itself into the tests.** Asserting that `"multiply"` maps to `multiply` cannot catch an error in the table, because the expected value comes from the same place the table does. Whether the mapping is right is judged by the side-by-side comparison (stage 2)

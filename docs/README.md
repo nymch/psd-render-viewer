@@ -1,6 +1,6 @@
 # docs
 
-Where this repository's documentation lives. Notation follows [.claude/rules/documentation-style.md](../.claude/rules/documentation-style.md).
+Where this repository's documentation lives. Notation follows [.agents/rules/documentation-style.md](../.agents/rules/documentation-style.md).
 
 ## Where things go
 

@@ -6,7 +6,7 @@ Collect every string the app shows a user into one typed dictionary, referenced 
 
 ## Background
 
-The wording has drifted. Six terms appear in the UI that [the glossary](../glossary.md) does not define: クリッピングレイヤー, レイヤー効果, ベクトルマスク, 通常合成, 合成演算, and 名称未設定. The first is the worst of them — the glossary already has クリッピングマスク, so the UI uses two words for one thing, which [documentation-style.md](../../.claude/rules/documentation-style.md) forbids outright.
+The wording has drifted. Six terms appear in the UI that [the glossary](../glossary.md) does not define: クリッピングレイヤー, レイヤー効果, ベクトルマスク, 通常合成, 合成演算, and 名称未設定. The first is the worst of them — the glossary already has クリッピングマスク, so the UI uses two words for one thing, which [documentation-style.md](../../.agents/rules/documentation-style.md) forbids outright.
 
 **Finding those six did not need a dictionary.** One `grep` over the source produced the list, which is exactly how it was produced. So the case for this work is not that the wording cannot be read as a set today — it demonstrably can. It is that **six terms drifted across eight files without ever sitting side by side**, and nothing about fixing them in place makes the seventh any more visible than the first six were.
 
@@ -25,7 +25,7 @@ There are 22 such strings today, which is the fewest there will ever be. **Extra
 
 - **Switching languages**, and any state that would drive it. With one locale there is nothing to switch, and an unused `atom` is machinery for a future that has not arrived
 - **A second locale.** An unread translation drifts from the one people read, and nothing catches it — a type can see a missing key, not a stale sentence
-- **Component tests.** Their absence is what makes the visual check below necessary. Adding them overturns the two-layer rule in [testing.md](../../.claude/rules/testing.md) and picks a library, so it belongs in its own ADR. Worth recording for whoever writes it: only the components that carry text need covering, and the canvas path — where jsdom stops being useful — does not
+- **Component tests.** Their absence is what makes the visual check below necessary. Adding them overturns the two-layer rule in [testing.md](../../.agents/rules/testing.md) and picks a library, so it belongs in its own ADR. Worth recording for whoever writes it: only the components that carry text need covering, and the canvas path — where jsdom stops being useful — does not
 - **The three internal `throw` messages**, below
 
 ## Specification
@@ -48,11 +48,11 @@ export const ja = {
 };
 ```
 
-`lib/i18n/index.ts` derives the contract with `export type Dictionary = typeof ja`, per [typescript.md](../../.claude/rules/typescript.md)'s rule against maintaining a second definition. A future locale has to satisfy `Dictionary`, which makes a missing key and a mismatched argument both compile errors.
+`lib/i18n/index.ts` derives the contract with `export type Dictionary = typeof ja`, per [typescript.md](../../.agents/rules/typescript.md)'s rule against maintaining a second definition. A future locale has to satisfy `Dictionary`, which makes a missing key and a mismatched argument both compile errors.
 
 **Do not write `as const` on the dictionary.** It narrows every entry to its own literal type, so `Dictionary` would then demand that a second locale repeat the Japanese verbatim — `Type '"Layers"' is not assignable to type '"レイヤー"'`. Every correctly translated line would fail to compile, which is the exact opposite of the check this shape exists to provide.
 
-Components read through `useDictionary()` in `hooks/i18nHooks.ts`, following [react.md](../../.claude/rules/react.md)'s placement rule. With one locale it returns a constant. **It exists so that the seam is in one place**: swapping in locale-aware state later changes that hook and nothing else.
+Components read through `useDictionary()` in `hooks/i18nHooks.ts`, following [react.md](../../.agents/rules/react.md)'s placement rule. With one locale it returns a constant. **It exists so that the seam is in one place**: swapping in locale-aware state later changes that hook and nothing else.
 
 `LayerNode.name` becomes `string | null`. Today `buildLayerTree` bakes the placeholder in at `layer.name ?? UNNAMED_LAYER`, which makes `lib/` a source of display text. `null` states the fact — this layer has no name — and the panel decides what to show.
 

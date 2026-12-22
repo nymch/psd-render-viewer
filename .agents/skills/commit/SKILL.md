@@ -1,13 +1,11 @@
 ---
 name: commit
 description: Analyze the staged changes, propose commit message candidates, and commit once confirmed. Use for requests like "commit this", or Japanese phrasings such as 「コミットして」「commitして」.
-user-invocable: true
-allowed-tools: Bash(git *), AskUserQuestion, Read, Grep
 ---
 
 # commit
 
-Analyze the changes and propose a message following the commit convention in [.claude/rules/documentation-style.md](../../rules/documentation-style.md), then commit.
+Analyze the changes and propose a message following the commit convention in [.agents/rules/documentation-style.md](../../rules/documentation-style.md), then commit.
 
 On a solo project the commit message is the only record of the work. **Say what changed, not what you did.**
 
@@ -81,7 +79,7 @@ Derive it from the paths that changed. If the change spans several, pick the rep
 | `lib/` | What it operates on: `psd`, `canvas` |
 | `hooks/`, `atoms/` | The domain name |
 | `docs/` | `docs`, or `adr` for an ADR |
-| `.claude/` | `rules` or `skills` |
+| `.agents/` | `rules` or `skills` |
 | Config files, dependencies | Omit |
 
 #### Wording
@@ -103,7 +101,7 @@ Good: fix(canvas): release the ImageBitmap when a second PSD is opened
 
 ### 5. Offer candidates
 
-Use `AskUserQuestion` to offer **three candidates that differ in viewpoint**, not three rewordings of the same sentence. Vary the granularity, what gets emphasized, and how `scope` is drawn.
+Offer **three candidates that differ in viewpoint**, not three rewordings of the same sentence. Vary the granularity, what gets emphasized, and how `scope` is drawn.
 
 The user can always type their own through "Other".
 

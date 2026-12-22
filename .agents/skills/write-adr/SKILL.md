@@ -1,8 +1,6 @@
 ---
 name: write-adr
 description: Work through the options and trade-offs behind a technical decision and record it in docs/adr/ as an ADR. Use for library choices and structural decisions, or requests like "help me decide between these", "record this decision", or Japanese phrasings such as 「どっちにするか決めたい」「この判断を記録しておきたい」.
-user-invocable: true
-allowed-tools: Read, Write, Glob, Grep, AskUserQuestion, WebSearch, WebFetch, Bash(ls *), Bash(npm view *), Bash(git log *)
 ---
 
 # write-adr
@@ -19,7 +17,7 @@ Related skills: [write-spec](../write-spec/SKILL.md) (works out a spec) and [dev
 
 **Ask one question at a time.**
 
-**Look facts up.** For a library choice, confirm what it can actually do using `WebFetch`, `WebSearch`, `npm view`, and the existing code. **Do not write pros and cons from guesswork.** Mark anything unconfirmed as unconfirmed.
+**Look facts up.** For a library choice, confirm what it can actually do using web research, `npm view`, and the existing code. **Do not write pros and cons from guesswork.** Mark anything unconfirmed as unconfirmed.
 
 **Prepare at least three options.** Even when the user has only one, research an alternative and put it forward. Always include "don't do it / don't decide yet" as one of them — sometimes not deciding is the right call.
 
@@ -38,7 +36,7 @@ Once the criteria are listed, **make the user rank them.** How the criteria are 
 
 Put "what is being decided" into one sentence. If it is blurry, narrow it with questions. If several decisions are mixed together, split them into separate ADRs.
 
-`Glob` the existing `docs/adr/` to see whether a decision on the same subject already exists. If one does, confirm whether this overturns it or supplements it.
+List matching files in the existing `docs/adr/` to see whether a decision on the same subject already exists. If one does, confirm whether this overturns it or supplements it.
 
 ### 2. Ask for the background
 
@@ -73,7 +71,7 @@ Then always draw out **what this decision gives up**. An ADR listing only upside
 
 One decision per file. If two got mixed together, split them.
 
-Follow [.claude/rules/documentation-style.md](../../rules/documentation-style.md).
+Follow [.agents/rules/documentation-style.md](../../rules/documentation-style.md).
 
 ### 7. Point to what comes next
 
