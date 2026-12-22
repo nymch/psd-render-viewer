@@ -10,7 +10,7 @@ Next.js 16 (App Router), React 19, TypeScript, Tailwind CSS v4.
 
 ## Requirements
 
-Node `v24.19.0`, pinned in [.nvmrc](.nvmrc).
+Node `v24.24.0`, pinned in [.nvmrc](.nvmrc).
 
 ## Running it
 
